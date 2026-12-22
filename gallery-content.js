@@ -191,7 +191,7 @@ window.STUDIO_CONTENT = {
     }
   ],
   contact: {
-    resumeImage: "assets/resume/zhang-boshen-resume-cn.png",
+    resumeImage: "assets/resume/zhang-boshen-resume-cn-hd.png",
     title: "镜头之外", email: "", links: [{title: "\u67e5\u770b\u4e2d\u6587\u7b80\u5386\uff08PDF\uff09", url: "https://zhangboshen-code.github.io/films-footprints/assets/resume/zhang-boshen-resume-cn.pdf"}],
     image: "assets/gallery/afterglow.webp", imageAlt: "沙海与日落中的桥梁遗迹",
     caption: "选自演示片《余温》"

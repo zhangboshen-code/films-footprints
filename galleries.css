@@ -128,11 +128,11 @@
 .gx-pagefoot { color: #46463b; border-top: 1px solid var(--gx-line); margin-top: clamp(13px,2vw,26px); padding-top: 8px; }
 .gx-contact { max-width: 810px; }
 /* Contact: show the complete portrait resume directly, no postcard flip. */
-.detail-body:has(.gx-resume-view) { padding: 16px 24px; }
+.detail-body:has(.gx-resume-view) { padding: 12px 16px 24px; }
 .gx-contact.gx-resume-view { display:flex; align-items:flex-start; justify-content:center; max-width:none; }
-.gx-resume-sheet { display:block; width:min(100%, 515px, max(300px, calc(70.7dvh - 120px))); padding:9px; background:var(--gx-paper); border:1px solid #cfc5ae; box-shadow:0 8px 24px #060b0f70; cursor:zoom-in; text-decoration:none; }
+.gx-resume-sheet { display:block; width:min(100%, 940px); padding:0; background:white; border:1px solid #82817a; box-shadow:0 8px 24px #060b0f70; cursor:zoom-in; text-decoration:none; }
 .gx-resume-sheet img { display:block; width:100%; height:auto; background:white; }
-@media (max-width:720px) { .detail-body:has(.gx-resume-view) { padding:12px 10px; } .gx-resume-sheet { width:min(100%, 535px); padding:5px; } }
+@media (max-width:720px) { .detail-body:has(.gx-resume-view) { padding:8px 6px 16px; } .gx-resume-sheet { width:100%; padding:0; } }
 .gx-postcard { perspective:1600px; cursor:pointer; touch-action:manipulation; }
 .gx-postcard-side { display:grid; transform-style:preserve-3d; transition:transform .65s cubic-bezier(.32,.08,.16,1); }
 .gx-address-side .gx-postcard-side { transform:rotateY(180deg); }
