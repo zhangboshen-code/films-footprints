@@ -1,0 +1,92 @@
+{
+  "generator": "source/bake_harbor_materials.py",
+  "blender": "5.2.1 LTS",
+  "engine": "Cycles CPU; actual EMIT albedo/roughness and tangent NORMAL bake",
+  "externalAssets": false,
+  "textures": [
+    {
+      "file": "wood-albedo.png",
+      "width": 512,
+      "height": 256,
+      "bytes": 72384,
+      "sha256": "9210d26151bbe18769b6d94768add554369c0ff1c93b5dd365b2da849cc24ea8"
+    },
+    {
+      "file": "wood-roughness.png",
+      "width": 512,
+      "height": 256,
+      "bytes": 34905,
+      "sha256": "3ef2327ccd316b7292d7a914006384151356f3e7f52803669c28772b21aee3f3"
+    },
+    {
+      "file": "wood-normal.png",
+      "width": 512,
+      "height": 256,
+      "bytes": 257512,
+      "sha256": "a6d4f7fd4bf462983fa68385aae4af22d1d5a8e7896c7311b2f2b49385aae2bd"
+    },
+    {
+      "file": "lime-albedo.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 37923,
+      "sha256": "415134379cd5b97076aa0a82183c7c93031a30cce633a8cacf75a97e250a6f83"
+    },
+    {
+      "file": "lime-roughness.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 54866,
+      "sha256": "6c8adcf4484c5b7c238b42b0ce089c2bb1bd49eea0c9c7777aa909d9a404311b"
+    },
+    {
+      "file": "lime-normal.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 146352,
+      "sha256": "04f2fdad5920e4b57563e0e9042a646716ea3a63be32fd90a89a291eaf1df7a3"
+    },
+    {
+      "file": "slate-albedo.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 38729,
+      "sha256": "4f8b7fbfe4a5f8624ea5fecf22605ac76ff635077ac4004daf2161556228747d"
+    },
+    {
+      "file": "slate-roughness.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 61907,
+      "sha256": "1d130aab30ed4461c120b443248e8244ac9f1c63abd601b3ae241c2939e4ac97"
+    },
+    {
+      "file": "slate-normal.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 127161,
+      "sha256": "ad43f52736d37f1738bc645c24b66785428350a764aff3aa4de115cac1480e68"
+    },
+    {
+      "file": "cloth-albedo.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 17822,
+      "sha256": "d2bc705875c36043ef79c98d22690589ff2f852f24a090589a92134ab6787169"
+    },
+    {
+      "file": "cloth-roughness.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 1656,
+      "sha256": "92bf63ffb280143119751a547a1788c438ec4f9e23dcb1d49f1abdcdffac66f6"
+    },
+    {
+      "file": "cloth-normal.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 34007,
+      "sha256": "6a7acaa429a47528f50a5a6233f7a71425f8ffa03738e87296851847bab349a1"
+    }
+  ]
+}
