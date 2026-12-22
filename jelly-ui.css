@@ -1,0 +1,120 @@
+/* JellyRadio skins, recoloured for the blue-hour studio. Hit boxes and native
+   control semantics stay in the app; only the visible skins stretch. */
+:root { --jr-chip: #202d35; --jr-active: #f1eee5; --jr-text: #f4f2ec; --jr-active-text: #19242b; }
+.jr-control { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.jr-control.jr-chip, .jr-control .jr-skin {
+  border: 0;
+  border-radius: 999px;
+  background: var(--jr-chip);
+  color: var(--jr-text);
+  text-shadow: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform-origin: 50% 50%;
+  transition: background-color .18s ease, color .18s ease;
+  font-weight: 500;
+}
+.jr-control.jr-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 16px;
+  min-height: 44px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.jr-control .jr-skin { padding: 10px 14px; }
+.jr-control:is([aria-pressed="true"],[aria-selected="true"]).jr-chip,
+.jr-control:is([aria-pressed="true"],[aria-selected="true"]) .jr-skin,
+.jr-control:focus-visible.jr-chip, .jr-control:focus-visible .jr-skin {
+  background: var(--jr-active); color: var(--jr-active-text);
+}
+.jr-control:disabled, .jr-control[aria-disabled="true"] { opacity: .42; cursor: default; }
+.jr-control:focus-visible { outline: 2px solid #f0ca91; outline-offset: 5px; }
+.jr-control:is(.hotspot,.speaker-hit,.lamp-hit):focus-visible { outline: none; }
+.jr-control:is(.hotspot,.speaker-hit,.lamp-hit):focus-visible .jr-skin { outline: 2px solid #f0ca91; outline-offset: 5px; }
+.jr-control.jr-chip:is([aria-pressed="true"],[aria-selected="true"]) :is(.weather-dot,.visibility-dot) { color: inherit; background-color: currentColor; border-color: currentColor; }
+.jr-control:is([aria-pressed="true"],[aria-selected="true"]) .speaker-toggle i { color: inherit; }
+.sound-switch.jr-control[aria-pressed="true"] i { color: inherit; }
+.jr-control .pin { background: #e4c59a; }
+.jr-control:focus-visible .pin { background: #8b6640; }
+
+.mast-actions { gap: 12px; }
+.view-controls { gap: 12px; }
+.mast-actions .jr-control, .view-controls .jr-control { font-size: 12px; letter-spacing: .025em; }
+.view-controls .jr-control { min-height: 44px; padding-inline: 13px; }
+.control-strip { gap: 16px; }
+.hotspot.jr-control { min-width: 44px; min-height: 44px; }
+.hotspot.jr-control .hotspot-label { padding: 10px 15px; min-height: 36px; gap: 8px; font-size: 12px; }
+.hotspot.jr-control:is(:hover,:focus-visible) .hotspot-label { transform: translate(-50%, -50%); }
+.hotspots.quiet .hotspot.jr-control:not(:hover,:focus-visible) .hotspot-label { min-height: 24px; padding: 9px; background: var(--jr-chip); }
+.speaker-hit.jr-control .speaker-toggle { min-width: 34px; min-height: 30px; justify-content: center; padding: 8px 11px; }
+.lamp-hit.jr-control .lamp-toggle { min-width: 34px; min-height: 30px; justify-content: center; padding: 8px 11px; }
+.lamp-hit.jr-control .lamp-toggle span { color: inherit; }
+.jr-control .speaker-label { color: inherit; }
+.drawer-bar .back.jr-chip { font-size: 12px; }
+#intro-skip.jr-chip { min-height: 44px; padding-inline: 20px; }
+.reset-orbit.jr-chip { min-height: 44px; }
+
+/* These are genuine single-choice rows. Extra breathing room accommodates the
+   selected chip swelling and the neighbours moving away from it. */
+.gx-tabs { gap: 12px; padding: 7px 10px; margin-inline: -10px; }
+.gx .gx-tab.jr-chip { padding-inline: 15px; min-height: 44px; border: 0; font-size: 13px; }
+.gx .gx-tab.jr-chip[aria-pressed="true"] { border: 0; color: var(--jr-active-text); }
+.gx-notes { --jr-chip: #4b514c; --jr-active: #f7f5ed; --jr-text: #f4f2ec; --jr-active-text: #23302e; }
+.gx .gx-arrow.jr-chip { padding: 0; width: 44px; height: 44px; flex: none; font-size: 18px; }
+.gx .gx-text-button.jr-chip, .gx .gx-flip.jr-chip { padding-inline: 16px; font-size: 13px !important; }
+.gx .gx-pagefoot { gap: 10px; }
+.hg-shutter.jr-chip { color: var(--jr-text); background: var(--jr-chip); border: 0; border-radius: 999px; }
+.hg-shutter.jr-chip .hg-shutter-dot { box-shadow: none; }
+
+/* Media keeps its photo/contact-sheet presentation; its title is the chip. */
+.jr-media-card .jr-skin { display: inline-flex; align-items: center; min-height: 30px; padding: 7px 12px; font-size: 12px; line-height: 1.35; max-width: 100%; width: fit-content; }
+.gx .gx-reel.jr-media-card .jr-skin { color: var(--jr-text); }
+.gx .gx-reel.jr-media-card[aria-pressed="true"] .jr-skin { color: var(--jr-active-text); }
+.gx-print.jr-media-card .gx-print-caption { gap: 7px; width: 100%; align-items: center; }
+.gx-print.jr-media-card .gx-print-caption .jr-skin { min-width: 0; text-align: left; }
+.catalog .jr-media-card .jr-skin { min-height: 36px; font-size: 14px; }
+.gx-print.jr-media-card:hover { transform: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .jr-control:not(:disabled):hover.jr-chip,
+  .jr-control:not(:disabled):hover .jr-skin { background: var(--jr-active); color: var(--jr-active-text); }
+  .jr-control[aria-pressed="false"]:not(:disabled):hover.jr-chip,
+  .jr-control[aria-pressed="false"]:not(:disabled):hover .jr-skin { background: #34434d; color: var(--jr-text); }
+  .jr-control:hover .pin { background: #8b6640; }
+  .jr-control:hover :is(.speaker-toggle,.lamp-toggle,.lamp-toggle span) { color: var(--jr-active-text); }
+  .jr-control[aria-pressed="false"]:hover :is(.speaker-toggle,.lamp-toggle,.lamp-toggle span) { color: var(--jr-text); }
+}
+@media (max-width: 1024px) and (orientation: portrait) {
+  .mast-actions { gap: 8px; }
+  .mast-actions .jr-chip { min-width: 44px; min-height: 44px; padding-inline: 13px; font-size: 11px; }
+  .sound-switch.jr-chip { padding-inline: 15px; }
+  .hotspot.jr-control .hotspot-label { min-height: 28px; min-width: 28px; padding: 10px; gap: 0; }
+  .mobile-index { inset-inline: 12px; gap: 5px; }
+  .mobile-index .index-entry.jr-control { min-height: 46px; min-width: 0; padding: 0; }
+  .mobile-index .index-entry.jr-control > .jr-skin { width: 100%; min-height: 38px; justify-content: center; padding: 8px 2px; }
+  .mobile-index .index-entry.jr-control strong { font-size: 10px; letter-spacing: 0; }
+  .view-controls { gap: 8px; }
+  .view-controls .jr-chip { min-height: 44px; padding-inline: 11px; font-size: 10px; gap: 5px; }
+  .view-controls #intro-replay { font-size: 10px; }
+}
+@media (max-width: 380px) {
+  .mast-actions { gap: 5px; }
+  .mast-actions .jr-chip { padding-inline: 10px; }
+  .view-controls { gap: 5px; }
+  .view-controls .jr-chip { padding-inline: 8px; font-size: 9px; gap: 4px; letter-spacing: 0; }
+  .view-controls #intro-replay { font-size: 9px; }
+  .mobile-index { inset-inline: 10px; gap: 4px; }
+  .mobile-index .index-entry.jr-control strong { font-size: 9px; }
+  .drawer-bar .back.jr-chip { font-size: 10px; padding-inline: 12px; }
+  .gx .gx-text-button.jr-chip { padding-inline: 12px; font-size: 12px !important; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .mast-actions .jr-chip, .view-controls .jr-chip { font-size: 10px; padding-inline: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jr-control.jr-chip, .jr-control .jr-skin { transition: none !important; }
+}

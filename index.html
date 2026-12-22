@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151c20">
+  <meta name="description" content="面向阿尔卑斯雪山的蓝调工作室。探索桌上的 AI 影像、分镜手记和创意编程，看看木板上贴着的旅行照片。">
+  <title>镜头之外 · 互动工作室</title>
+  <link rel="icon" href="data:,">
+  <script>
+    (() => {
+      if (!['#orbit','#films','#valley','#game','#tidelight','#ocean'].includes(location.hash)) {
+        const art=document.createElement('link');
+        art.rel='preload';art.as='image';art.href='assets/studio-preview.webp?v=51';
+        document.head.append(art);
+      }
+      let seen = false;
+      try { seen = localStorage.getItem('ff-intro-seen') === '1'; } catch {}
+      if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && !seen) {
+        document.documentElement.classList.add('intro-candidate');
+        window.__studioIntroGuard = setTimeout(() => {
+          window.__studioIntroExpired = true;
+          document.documentElement.classList.remove('intro-candidate');
+          window.dispatchEvent(new CustomEvent('studio:introchange', {detail: {active: false, reason: 'bootstrap-timeout'}}));
+        }, 4500);
+      }
+    })();
+  </script>
+  <style>
+    .studio-art:not([src]) { visibility:hidden; }
+    html:not(.intro-candidate) .camera-move.is-loading-plate {
+      background: url('assets/studio-preview.webp?v=51') center / 100% 100% no-repeat;
+    }
+    html.intro-candidate .studio-art, html.intro-candidate #space,
+    html.intro-candidate .hotspots, html.intro-candidate .mast,
+    html.intro-candidate .control-strip, html.intro-candidate .mobile-index { visibility: hidden !important; }
+    html.intro-candidate .viewfinder { background: #263239 url('assets/intro-poster.webp?v=51') center / cover no-repeat; }
+  </style>
+  <link rel="stylesheet" href="studio.css?v=50">
+  <link rel="stylesheet" href="galleries.css?v=37">
+  <link rel="stylesheet" href="game.css?v=37">
+  <link rel="stylesheet" href="intro.css?v=37">
+  <link rel="stylesheet" href="jelly-ui.css?v=37">
+  <link rel="stylesheet" href="desk-clock.css?v=54">
+  <script defer src="studio-layout.js?v=50"></script>
+  <script defer src="depth-view.js?v=51"></script>
+  <script defer src="alpine-window.js?v=37"></script>
+  <script defer src="desk-geometry.js?v=54"></script>
+  <script defer src="studio-space.js?v=54"></script>
+  <script defer src="desk-clock.js?v=54"></script>
+  <script defer src="gallery-content.js?v=56"></script>
+  <script defer src="exhibits.js?v=56"></script>
+  <script defer src="galleries.js?v=54"></script>
+  <script defer src="game.js?v=54"></script>
+  <script defer src="orbit.js?v=54"></script>
+  <script defer src="ambience.js?v=40"></script>
+  <script defer src="studio.js?v=56"></script>
+  <script defer src="intro.js?v=51"></script>
+  <script defer src="jelly-ui.js?v=37"></script>
+</head>
+<body>
+  <div class="workspace" id="workspace">
+    <header class="mast">
+      <a class="brand" href="./" aria-label="镜头之外，返回工作台"><span><strong>镜头之外</strong><small lang="en">Films &amp; Footprints</small></span></a>
+      <div class="mast-actions">
+        <button type="button" id="audio" class="sound-switch" aria-label="开启背景音乐" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>声音关</span></button>
+        <button type="button" class="index-switch" id="show-index" aria-haspopup="dialog"><i class="index-mark" aria-hidden="true"></i>作品目录</button>
+      </div>
+    </header>
+    <main>
+      <h1 class="sr-only">镜头之外 · 影视与旅行工作室</h1>
+      <section class="viewfinder" id="viewfinder" aria-label="可探索的工作台">
+        <div id="composition" class="composition">
+          <div class="camera-move" id="camera-move">
+            <img class="studio-art" id="studio-art" data-src="assets/studio.webp?v=51" alt="书桌正对通透的整面落地玻璃。窗外是蓝调时刻的雪山、草坡和零星木屋，桌上摆着剪辑电脑、相机、用小图钉和纸胶带贴满 34 张旅行照的木板、蓝牙音箱、分镜本、手柄和旅行纪念物。" fetchpriority="high" draggable="false">
+            <canvas id="space" aria-hidden="true"></canvas>
+            <noscript><img class="studio-art" src="assets/studio.webp?v=51" alt="面向阿尔卑斯雪山的工作台。"></noscript>
+            <img id="studio-display" src="assets/gallery/display-four.webp" alt="" decoding="async" draggable="false" hidden>
+            <div id="hotspots" class="hotspots"></div>
+          </div>
+        </div>
+      </section>
+      <nav class="mobile-index" aria-label="工作台物件"></nav>
+    </main>
+    <footer class="control-strip">
+      <span class="explore-hint"><i aria-hidden="true"></i><span class="desktop-hint">点击物件，探索工作室</span><span class="touch-hint">滑动探索 · 点击物件</span></span>
+      <div class="view-controls">
+        <button type="button" id="intro-replay" hidden>重播开场</button>
+        <button type="button" id="orbit-launch" hidden>3D 环视 <span aria-hidden="true">⤢</span></button>
+        <button type="button" id="weather" aria-pressed="true"><i class="weather-dot" aria-hidden="true"></i>风景动态</button>
+        <button type="button" id="labels" aria-pressed="true"><i class="visibility-dot" aria-hidden="true"></i>物件标注</button>
+      </div>
+    </footer>
+  </div>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="drawer-bar">
+      <div class="drawer-name"><i class="view-dot" aria-hidden="true"></i><h2 id="detail-title"></h2></div>
+      <button type="button" class="back" id="return">返回工作台 <span aria-hidden="true">↗</span></button>
+    </div>
+    <div id="detail-body" class="detail-body"></div>
+  </dialog>
+</body>
+</html>

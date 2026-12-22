@@ -1,0 +1,7 @@
+/* The tear overlay shares the pack's flat art coordinates, including transparent edges. */
+.fa-card.ft-tearing .fp-seal { visibility:hidden }
+.fa-card .ft-overlay {
+  position:absolute;display:block;pointer-events:none;user-select:none;
+  width:168%;height:72%;left:-22%;top:-38%;z-index:9;max-width:none;
+}
+

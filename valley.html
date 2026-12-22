@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#233a41">
+  <meta name="description" content="山谷来信，一座瑞士山间的野外邮站。沿湖收集鱼蔬，为三封来信点亮山路。">
+  <title>山谷来信 · 镜头之外</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="valley.css?v=25">
+</head>
+<body>
+  <main id="valley" data-render="panorama" aria-label="山谷来信，互动山间邮站">
+    <canvas id="valley-scene" tabindex="0" aria-label="湖港小镇三维场景。可通过下方地点导航探索码头、菜圃、邮站、灯塔、瀑布和集市。"></canvas>
+    <div class="scene-edge" aria-hidden="true"></div>
+
+    <header class="valley-mast">
+      <div id="valley-title">
+        <span class="title-postmark" aria-hidden="true">
+          <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><path d="m11 27 8-13 6 9 4-6 6 10M10 31h25M16 19l3 3 3-3"/></svg>
+        </span>
+        <div class="title-copy">
+          <h1>山谷来信</h1>
+          <p>钓鱼、收菜，把鱼蔬寄给山里的邻居。</p>
+        </div>
+      </div>
+      <div class="mast-actions">
+        <button type="button" id="skiff-playback" class="quiet-button" aria-pressed="false" hidden>播放划船</button>
+        <details id="harbor-weather">
+          <summary class="quiet-button" title="调整季节、时刻与天气">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+            <span id="weather-current">冬 · 晴朗</span>
+            <svg class="weather-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>
+          </summary>
+          <div class="almanac">
+          <fieldset class="season-picker">
+            <legend>季节</legend>
+            <label><input type="radio" name="season" value="spring"><span>春</span></label>
+            <label><input type="radio" name="season" value="summer"><span>夏</span></label>
+            <label><input type="radio" name="season" value="autumn"><span>秋</span></label>
+            <label><input type="radio" name="season" value="winter" checked><span>冬</span></label>
+          </fieldset>
+          <div class="time-picker"><label for="valley-hour">时刻</label><time id="valley-clock"></time>
+            <select id="valley-hour"><option value="local">跟随本地时间</option></select>
+          </div>
+          <fieldset class="weather-picker">
+            <legend>天气</legend>
+            <label><input type="radio" name="weather" value="sunny" checked><span>晴朗</span></label>
+            <label><input type="radio" name="weather" value="sunset"><span>夕照</span></label>
+            <label><input type="radio" name="weather" value="rain"><span>阵雨</span></label>
+            <label><input type="radio" name="weather" value="afterrain"><span>雨后</span></label>
+            <label><input type="radio" name="weather" value="snow"><span>大雪</span></label>
+          </fieldset>
+          </div>
+        </details>
+        <button type="button" id="valley-sound" class="quiet-button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>
+          <span>开启声音</span>
+        </button>
+        <button type="button" id="leave-valley" class="quiet-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+          <span>返回作品</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="scene-loading" role="status" aria-live="polite">
+      <span class="loading-lamp" aria-hidden="true"></span>
+      <span>正在走进山谷…</span>
+    </div>
+
+    <aside id="place-panel" role="region" aria-labelledby="place-heading" hidden>
+      <div class="place-panel-head">
+        <h2 id="place-heading" tabindex="-1"></h2>
+        <button type="button" id="close-place" class="icon-button" aria-label="收起地点说明">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="place-panel-body">
+        <p id="place-copy"></p>
+        <div id="place-actions" aria-label="地点操作"></div>
+        <div id="place-extra"></div>
+      </div>
+    </aside>
+
+    <footer class="valley-foot">
+      <nav class="street-views" aria-label="湖畔街区近景" hidden>
+        <button type="button" data-street-view="square">树下集市</button>
+        <button type="button" data-street-view="dairy">奶酪坊</button>
+        <button type="button" data-street-view="atelier">地图工坊</button>
+      </nav>
+      <nav id="boat-view" class="street-views" aria-label="摆渡人近景" hidden>
+        <button type="button" id="back-to-dock">回到码头</button>
+      </nav>
+      <div class="field-bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V6a5 5 0 0 1 10 0v2M5 8h14l1 12H4L5 8Zm3 5h8"/></svg>
+        <p id="inventory" aria-label="随身物品">行囊还轻，先去湖边走走。</p>
+      </div>
+      <nav class="place-nav" aria-label="探索山谷">
+        <button type="button" id="valley-home" data-place="home" aria-label="回到山谷全景" title="回到全景">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5M8 15l4-6 4 6"/></svg>
+          <span>全景</span>
+        </button>
+        <span class="nav-fold" aria-hidden="true"></span>
+        <button type="button" data-place="dock" aria-label="前往湖畔码头" aria-controls="place-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M6 7v11m12-11v11M9 7v5m6-5v5M3 20c2-2 4 2 6 0s4 2 6 0 4 2 6 0"/></svg>
+          <span>码头</span>
+        </button>
+        <button type="button" data-place="garden" aria-label="前往山间菜圃" aria-controls="place-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-8M12 15C6 15 4 11 4 7c5 0 8 3 8 8Zm0-4c0-5 4-7 8-7 0 5-3 8-8 8M5 21h14"/></svg>
+          <span>菜圃</span>
+        </button>
+        <button type="button" data-place="post" aria-label="前往山谷邮站" aria-controls="place-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3V6Zm0 0 9 7 9-7M3 19l6-7m12 7-6-7"/></svg>
+          <span>邮站</span>
+        </button>
+        <button type="button" data-place="tower" aria-label="前往湖港灯塔" aria-controls="place-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21h12M8 21l2-12h4l2 12M8 9h8M9 8V5l3-2 3 2v3M9 15h6"/></svg>
+          <span>灯塔</span>
+        </button>
+        <button type="button" data-place="falls" aria-label="近看瀑布与吊桥">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h8q3 0 3 3v8m-10-7h4q2 0 2 2v4m7-10h4m-3 3v4M3 20q2-3 5-1t5 0 5 0 3 0"/></svg>
+          <span>瀑布</span>
+        </button>
+        <button type="button" data-place="square" aria-label="近看湖畔集市"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l3-6h12l3 6M3 10q2 4 5 0 2 4 4 0 3 4 5 0 2 4 4 0M5 13v7h14v-7M8 20v-5h4v5"/></svg><span>集市</span></button>
+      </nav>
+    </footer>
+
+    <p id="valley-notice" role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="noscript-note">山谷需要 JavaScript 才能展开。开启后，就能在码头、菜圃与邮站之间漫游。<a href="index.html#game">返回作品</a></p></noscript>
+  </main>
+  <script src="valley-game.js?v=25"></script>
+  <script src="valley-postcard.js?v=26"></script>
+  <script src="valley-ui.js?v=26"></script>
+  <script defer src="assets/vendor/three-r128.min.js?v=25"></script>
+  <script defer src="harbor-paper.js?v=26"></script>
+  <script defer src="harbor-pigments.js?v=27"></script>
+  <script defer src="harbor-figures.js?v=26"></script>
+  <script defer src="harbor-landscape.js?v=28"></script>
+  <script defer src="harbor-village.js?v=28"></script>
+  <script defer src="harbor-foliage.js?v=27"></script>
+  <script defer src="harbor-lake.js?v=28"></script>
+  <script defer src="harbor-skiff.js?v=27"></script>
+  <script defer src="harbor-square.js?v=26"></script>
+  <script defer src="harbor-fish.js?v=23"></script>
+  <script defer src="harbor-seasons.js?v=26"></script>
+  <script defer src="harbor-weather.js?v=28"></script>
+  <script defer src="valley-catch.js?v=20"></script>
+  <script defer src="harbor-prewarm.js?v=26"></script>
+  <script defer src="valley-scene.js?v=29"></script>
+</body>
+</html>

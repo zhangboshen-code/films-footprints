@@ -1,0 +1,26 @@
+/* The cropped strip is the top 120 px of an 800 × 1200 pack. */
+.fs-sleeve {
+  display:block;position:relative;width:100%;height:100%;
+  isolation:isolate;user-select:none;pointer-events:none;container-type:inline-size;
+  font-style:normal;text-shadow:none;
+}
+.fs-sleeve .fp-body,.fs-sleeve .fp-seal {
+  position:absolute;display:block;left:0;top:0;width:100%;max-width:none;
+  margin:0;padding:0;border:0;background:none;object-fit:fill;
+  pointer-events:none;user-select:none;-webkit-user-drag:none;
+}
+.fs-sleeve .fp-body {height:100%}
+.fs-sleeve .fp-seal {height:10%;z-index:2}
+.fp-label {position:absolute;inset:24% 15% 22%;display:flex;flex-direction:column;gap:5%;color:#263236;text-align:left}
+.fp-label>small {font:600 3.7cqw/1.2 Consolas,monospace;letter-spacing:.09em}
+.fp-label>strong {font:700 10cqw/1.1 Georgia,"Songti SC",serif}
+.fp-label-still {margin-top:auto;width:100%;max-height:57%;object-fit:cover;mix-blend-mode:multiply}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .fa-current .fs-sleeve::after {
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
+    background:radial-gradient(ellipse 18% 58% at var(--fp-light-x,40%) var(--fp-light-y,40%),#fff9de40,transparent);
+    mask:var(--fp-body-mask) center / 100% 100% no-repeat;
+    transition:opacity .22s;
+  }
+  .fa-current:hover .fs-sleeve::after {opacity:.72}
+}

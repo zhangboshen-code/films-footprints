@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>潮灯守望 · Tidelight Watch</title>
+<meta name="description" content="在潮汐群岛布下防线，指挥四种塔与巡堤守卫，守住海岸的灯火。">
+<meta id="vp" name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d23">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312252a'/%3E%3Cpath fill='%23e6bb79' d='m16 3 6 5H10zM12 10h8v5h-8zm1 7h6l3 10H10z'/%3E%3C/svg%3E">
+<style>
+:root{--fog:#c1d0c8;--ink:#10242a;--ivory:#f1e7d1;--gold:#f4c27e;--edge:#8b927c65;--mono:Consolas,"Courier New",monospace;--serif:Georgia,"Noto Serif SC","Songti SC","SimSun",serif;--sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--side:clamp(12px,2.7vw,44px);--top:clamp(14px,2.7vh,35px);--bottom:clamp(12px,3vh,36px)}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#091419;color:var(--ivory);font:14px/1.5 var(--sans);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}#hud{pointer-events:none}#safe{position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#load{position:fixed;inset:0;display:grid;align-content:center;text-align:center;z-index:10;justify-items:center;padding:28px;background-color:#102329;background-image:linear-gradient(180deg,#091a23b8,#152b2fcf 47%,#081a23e6),url('assets/tidelight/landfall.webp');background-position:center;background-size:cover;color:var(--gold);font:500 clamp(30px,5vw,50px)/1.5 var(--serif);letter-spacing:.13em}#load small{display:block;margin-top:10px;font:13px/1.6 var(--sans);color:var(--fog);letter-spacing:.05em}
+[hidden]{display:none!important}
+#controls{position:fixed;inset:0;pointer-events:none;user-select:none;-webkit-user-select:none;background:linear-gradient(180deg,#07151a7d,transparent 19%,transparent 80%,#0612177a);padding:0}
+#controls button,dialog button{appearance:none;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#controls button:focus-visible,dialog button:focus-visible,dialog a:focus-visible{outline:2px solid #ffcf83;outline-offset:3px;z-index:2}
+#controls button:disabled{cursor:default;color:#a5aba3}
+#brand,#ledger,#wave,#dock,#station,#contact{position:absolute}
+#brand,#wave,#dock{left:calc(var(--side) + env(safe-area-inset-left))}#brand,#ledger{top:calc(var(--top) + env(safe-area-inset-top))}
+#ledger,#station,#contact{right:calc(var(--side) + env(safe-area-inset-right))}
+#brand{display:flex;align-items:center;gap:11px;text-shadow:0 2px 9px #00141f;line-height:1;pointer-events:none}
+#brand svg{width:45px;height:45px;color:#f4c58c;filter:drop-shadow(0 1px 4px #00151f)}
+#brand h1{margin:0 0 7px;font:500 clamp(24px,2.5vw,37px)/1 var(--serif);letter-spacing:.13em}#brand small{font:600 9px/1 var(--mono);letter-spacing:.29em;color:#e3ca98}
+#ledger{display:flex;gap:0;align-items:stretch;overflow:hidden;border:1px solid var(--edge);background:linear-gradient(135deg,#21383bdc,#0e2025ec);box-shadow:0 3px 16px #00161d44}
+.stat{min-width:68px;padding:6px 15px 7px;border-left:1px solid #9ba8983a;line-height:1}.stat:first-child{border:0}.stat span{display:flex;align-items:center;gap:4px;font-size:10px;line-height:1.1;color:#c6d0c2}.stat svg{width:13px;height:13px;color:#edc787}.stat b{display:block;font:500 23px/1 var(--mono);letter-spacing:-.07em;margin-top:4px;color:#f6ead5}
+#ledger .hurt b,#ledger .deny b{color:#ff9679}
+#controls svg.icon,dialog svg.icon{display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#controls .inset-panel{border:1px solid var(--edge);background:linear-gradient(120deg,#1d363bee,#10252cef);box-shadow:0 4px 18px #00141d48}
+#wave{top:calc(var(--top) + 71px + env(safe-area-inset-top));padding:12px 15px 11px;min-width:173px;border-left:2px solid #dfb77f!important}
+.wave-main{display:flex;align-items:center;gap:10px}.wave-main b{color:#ffe0a8;font:italic 500 40px/.97 Georgia,serif;letter-spacing:-.06em}.wave-caption span{font:700 9px/1 var(--mono);letter-spacing:.15em;color:#d6b782}.wave-caption strong{display:block;font:600 14px/1.55 var(--serif);color:var(--ivory);letter-spacing:.09em}
+#pips{display:flex;gap:4px;margin:9px 0 6px}#pips i{display:block;flex:1;height:2px;background:#7c948957}#pips i.lit{background:#ecc388}#pips i:last-child{flex:.45}
+#wavestate{font-size:11px;color:#c2d4ce}#early{display:block;border:1px solid #bd9d71;background:#493d2b;padding:5px 9px;margin:6px 0 0;font-size:11px!important;color:#ffe2af!important;pointer-events:auto}
+#dock,#station{bottom:calc(var(--bottom) + env(safe-area-inset-bottom));pointer-events:auto}
+#dock{width:min(448px,58vw)}.dock-head{display:flex;align-items:center;gap:8px;min-height:24px;margin:0 0 7px;text-shadow:0 2px 4px #00151c,0 0 10px #00151c}
+.dock-head .helm-dot{width:7px;height:7px;transform:rotate(45deg);border:1px solid #ffcf8d;background:#b48b50}
+#docktitle{font:600 15px var(--serif);letter-spacing:.08em}.dock-hint{color:#dae1d6;font:11px/1.3 var(--sans);margin-left:3px}
+#dockclose{border:1px solid var(--edge);border-radius:2px;background:#183139;line-height:1;padding:4px;margin-left:auto}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.card{display:grid;position:relative;grid-template-columns:1fr auto;grid-template-rows:32px 19px 15px;align-items:center;padding:6px 9px 7px;min-width:0;text-align:left;background:linear-gradient(135deg,#264448f5,#142b31f5);border:1px solid var(--edge);box-shadow:inset 0 1px #afc3aa24,0 2px 7px #07191e66}
+.card .schematic{grid-column:1/3;grid-row:1;width:55px;height:33px;color:#e8c28b;justify-self:center}.card strong{grid-column:1/3;grid-row:2;white-space:nowrap;font:600 13px/1 var(--serif);letter-spacing:.035em}
+.card .price{grid-column:1;grid-row:3;color:#ebc785;font:600 11px/1 var(--mono);display:flex;align-items:center;gap:4px}.price i{display:block;width:7px;height:7px;border:1.5px solid currentColor;border-radius:50%}.card kbd{grid-row:1;grid-column:2;align-self:start;font:9px/1 var(--mono);color:#b7c4b8}.card .role{grid-row:3;grid-column:2;white-space:nowrap;font:10px/1 var(--sans);color:#b6c7bc}
+.card:hover,.card.is-selected,.card.gp,.tool:hover,#command:hover,#pulse:not(:disabled):hover,.act:hover{border-color:#e7c68d;background:#355151}.card.is-selected,.card.gp{box-shadow:inset 0 -3px #eeca87}.card[aria-disabled=true]{color:#abb7af}.card[aria-disabled=true] .price{color:#bcaaa0}
+#upgradebox{display:flex;align-items:center;gap:7px;min-height:76px;padding:9px 12px}#readout{flex:1;font:12px/1.5 var(--sans);color:#dae2d8}#readout small{display:block;font:11px/1.5 var(--sans);color:var(--fog)}.act{background:#294345;border:1px solid var(--edge);padding:9px;font-size:12px!important}.act.gp{outline:2px solid var(--gold)}
+#station{display:flex;flex-direction:column;align-items:flex-end;gap:6px}#orders,#tools{display:flex;gap:4px;align-items:center}
+#command,#pulse,.tool{display:flex;align-items:center;justify-content:center;gap:7px;background:#152c32f3;border:1px solid var(--edge);border-radius:1px}
+#command,#pulse{padding:7px 10px;min-height:32px;font-size:12px!important;letter-spacing:.03em}#command svg,#pulse svg,.tool svg,#dockclose svg{width:16px;height:16px}#pulse{color:#efd3a0!important;border-color:#c8aa754f}#pulse:disabled{color:#b2c0b7!important}#command{color:#c2dcd4}#command[aria-pressed=true]{color:#f1d39a}
+.tool{height:33px;min-width:33px;padding:0 7px}.tool span{font:600 12px/1 var(--mono)}#manualBtn{gap:5px}#manualBtn span{font:11px var(--sans)}
+#contact{top:calc(var(--top) + 64px + env(safe-area-inset-top));max-width:245px;text-align:right;color:#ebdfbc;font:12px/1.5 var(--sans);text-shadow:0 1px 4px #03131a,0 0 8px #061722;background:#10282dcb;padding:5px 9px;border-right:2px solid #c4a675}#contact span{display:block;color:#c8d7d0;font-size:11px}
+#battlebook{color:#263a37;background:#e7deca;border:1px solid #ffeac7;width:min(510px,calc(100% - 26px));max-height:min(82vh,690px);padding:24px 27px;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;touch-action:pan-y;box-shadow:0 20px 90px #03121999;font:14px/1.65 var(--sans)}
+#battlebook::backdrop{background:#061419ac}#battlebook header{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #89988a}#battlebook h2{font:600 28px/1.15 var(--serif);letter-spacing:.1em;margin:0}#battlebook header small{display:block;font:10px/1.5 var(--mono);letter-spacing:.19em;color:#58695b;margin:4px 0 0}#battlebook h3{font:600 17px/1.5 var(--serif);margin:16px 0 4px}#battlebook p{margin:4px 0}#battlebook .book-close{display:grid;place-items:center;width:38px;height:38px;border:1px solid #7f8d7b;background:none;color:#344337}#battlebook .book-close svg{width:18px;height:18px}#battlebook dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:5px 0}#battlebook dt{font-weight:650}#battlebook dd{margin:0}#battlebook footer{border-top:1px solid #9da699;margin-top:17px;padding-top:11px;font-size:11px;color:#536357}#battlebook a{color:#2c5e5b}
+@media(max-width:800px){:root{--side:14px}#dock{width:390px}.card{padding:5px 6px}.card .role{display:none}#station{gap:4px}.tool{height:32px;min-width:29px;padding:0 5px}#manualBtn span{display:none}.stat{min-width:54px;padding:6px 10px}.dock-hint{font-size:10px}#wave{min-width:148px}}
+@media(max-width:695px){:root{--side:11px;--top:12px;--bottom:9px}#brand{gap:6px}#brand svg{width:33px;height:33px}#brand h1{font-size:22px;margin-bottom:4px}#brand small{font-size:7px;letter-spacing:.18em}.stat{min-width:40px;padding:5px 6px}.stat b{font-size:18px}.stat span{font-size:9px}.stat span svg{width:10px;height:10px}#wave{top:calc(var(--top) + 47px + env(safe-area-inset-top));min-width:117px;padding:7px 9px}.wave-main b{font-size:26px}.wave-caption span{font-size:7px}.wave-caption strong{font-size:12px}.wave-main{gap:7px}#pips{margin:5px 0}#wavestate{font-size:10px}#station{left:calc(var(--side) + env(safe-area-inset-left));right:calc(var(--side) + env(safe-area-inset-right));flex-direction:row;justify-content:space-between;align-items:center}#orders,#tools{gap:2px}.tool{min-width:27px;padding:0 4px}#command,#pulse{padding:4px 7px;gap:4px;font-size:11px!important}.tool svg,#command svg,#pulse svg{width:14px;height:14px}#dock{width:auto;right:calc(var(--side) + env(safe-area-inset-right));bottom:calc(var(--bottom) + 40px + env(safe-area-inset-bottom))}#cards{gap:3px}.card{grid-template-rows:27px 16px 11px;padding:4px 7px}.card .schematic{height:27px;width:47px}.card strong{font-size:12px}.card .price{font-size:10px}.card .role{display:inline;font-size:9px}.dock-head{min-height:17px;margin-bottom:4px}#docktitle{font-size:13px}#contact{top:calc(var(--top) + 50px + env(safe-area-inset-top));max-width:43%;font-size:10px}#contact span{font-size:10px}#upgradebox{min-height:59px}#zoomIn,#zoomOut,#full{display:none}}
+@media(max-width:370px){#command svg,#pulse svg,.card .role{display:none}.dock-hint{font-size:9px}.tool{min-width:25px}#docktitle{font-size:12px}}
+@media(max-height:520px) and (min-width:696px){:root{--side:12px;--top:10px;--bottom:9px}#brand svg{width:30px;height:30px}#brand h1{font-size:22px;margin-bottom:4px}#brand small{font-size:7px}#wave{top:calc(53px + env(safe-area-inset-top));min-width:125px;padding:6px 9px}.wave-main b{font-size:27px}#pips{margin:4px 0}#dock{width:340px}.card{grid-template-rows:24px 14px 12px;padding:4px 7px}.card .schematic{width:40px;height:23px}.card strong{font-size:12px}.dock-head{margin:0 0 4px;min-height:17px}#docktitle{font-size:12px}.stat b{font-size:19px}#contact{top:60px}}
+#load .load-brand{font:600 10px/1.5 var(--mono);letter-spacing:.28em;color:#f1d6a7;margin-bottom:7px}
+#load .load-title{font:500 clamp(35px,6vw,66px)/1.2 var(--serif);letter-spacing:.18em;color:#f0e6cd;text-indent:.18em;text-shadow:0 4px 25px #06181d}
+#load .load-line{display:block;margin:20px auto 0;position:relative;width:86px;height:2px;overflow:hidden;background:#e1be8140}
+#load .load-line::after{content:"";position:absolute;inset:0;background:#edc583;animation:load-pulse 1.5s ease-in-out infinite;transform-origin:left}
+@keyframes load-pulse{from{transform:translateX(-105%) scaleX(.45)}to{transform:translateX(105%) scaleX(.75)}}
+@media(prefers-reduced-motion:reduce){#load .load-line::after{animation:none;transform:scaleX(.65)}}
+#load strong{font:500 31px var(--serif);color:var(--ivory)}
+#load button{justify-self:center;margin-top:16px;border:1px solid var(--edge);background:#294447;color:var(--ivory);padding:9px 15px;font:14px var(--sans);cursor:pointer}
+.book-view{display:flex;gap:7px;margin:12px 0}.book-view button{border:1px solid #879786;padding:6px 10px;background:#e1d7bf;color:#293f3d}
+#firstBrief {
+ width:min(392px,calc(100% - 32px)); max-height:calc(100dvh - 32px); overflow:auto;
+ margin:auto; padding:24px; color:#213e40; border:1px solid #dccba9; border-top:3px solid #c29a59;
+ background:#eee6d5; box-shadow:0 12px 50px #08252d80; overscroll-behavior:contain; touch-action:pan-y;
+}
+#firstBrief::backdrop {background:#08202980}
+#firstBrief h2 {margin:0; font:600 26px/1.35 var(--serif); letter-spacing:.06em}
+#firstBrief p {margin:10px 0 16px; color:#435750; line-height:1.65}
+#firstBrief dl {margin:0 0 20px; border-top:1px solid #798a7959}
+#firstBrief .brief-row {display:grid; grid-template-columns:24px 1fr; column-gap:10px; margin:12px 0}
+#firstBrief dt {grid-column:1 / -1; display:flex; gap:10px; align-items:center; font-weight:650}
+#firstBrief dt svg {width:24px; height:20px; color:#456c68}
+#firstBrief dd {grid-column:2; margin:2px 0 0; font-size:13px; line-height:1.55; color:#435750}
+#startWatch {display:block; width:100%; min-height:44px; border:1px solid #23494a; background:#204649; color:#fff2d6; font-weight:650; letter-spacing:.08em}
+#startWatch:hover {background:#2b5959}
+#startWatch:focus-visible {outline:2px solid #927246; outline-offset:3px}
+@media (min-width:515px) and (max-height:465px) {
+ #firstBrief {width:min(674px,calc(100% - 24px));max-height:calc(100dvh - 12px);padding:12px 18px}
+ #firstBrief h2 {font-size:20px}
+ #firstBrief p {font-size:13px;line-height:1.45;margin:4px 0 7px}
+ #firstBrief dl {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 12px}
+ #firstBrief .brief-row {display:block;margin:8px 0 0}
+ #firstBrief dt {font-size:13px;gap:4px}
+ #firstBrief dt svg {width:18px;height:17px}
+ #firstBrief dd {font-size:12px;line-height:1.42;margin:5px 0 0}
+}
+@media(max-width:695px){
+ #station .tool{min-width:36px;height:38px}
+ #command,#pulse{min-height:38px}
+ #dock{bottom:calc(var(--bottom) + 46px + env(safe-area-inset-bottom))}
+}
+@media(max-width:370px){#station .tool{min-width:28px}#command,#pulse{padding:4px 5px}}
+</style>
+</head>
+<body>
+<canvas id="gl" tabindex="-1" aria-label="潮灯守望海岸防线"></canvas><canvas id="hud" aria-hidden="true"></canvas>
+<div id="safe"></div>
+<div id="load" role="status"><div class="load-brand" lang="en">TIDELIGHT WATCH</div><div class="load-title">潮灯守望</div><small>正在点亮海岸灯塔…</small><i aria-hidden="true" class="load-line"></i></div>
+<main id="controls" aria-label="守望指挥台" hidden>
+ <header id="brand"><svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="30" r="26.5" stroke="currentColor" opacity=".67"/><path d="M30 1v5m0 48v5M1 30h5m48 0h5M11 11l3 3m32 32 3 3m0-38-3 3M11 49l3-3" stroke="currentColor"/><path d="m23 22 7-7 7 7zm1 1h12v8H24zm3 9h6l4 14H23z" fill="currentColor"/><path d="M26 24h8v5h-8z" fill="#284447"/><path d="m11 28 10-4m18 0 10 4M16 47q6-3 12 0t13 0" stroke="currentColor" stroke-width="1.5"/></svg><div><h1>潮灯守望</h1><small>TIDELIGHT WATCH</small></div></header>
+ <section id="ledger" aria-label="战况">
+  <div class="stat" id="lifeStat"><span><i data-icon="lamp"></i>灯火</span><b id="lifeVal">—</b></div>
+  <div class="stat" id="goldStat"><span><i data-icon="coin"></i>金币</span><b id="goldVal">—</b></div>
+  <div class="stat"><span><i data-icon="cross"></i>击退</span><b id="killVal">—</b></div>
+ </section>
+ <section class="inset-panel" id="wave" aria-label="当前防区"><div class="wave-main"><b id="waveVal">01</b><div class="wave-caption"><span>WAVE / 波次</span><strong id="biomeVal">海岸防线</strong></div></div><div id="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="wavestate"></div><button id="early" hidden></button></section>
+ <div id="contact" role="status" hidden><b id="contactTitle"></b><span id="contactBody"></span></div>
+ <section id="dock" aria-label="防线部署"><div class="dock-head"><i class="helm-dot"></i><strong id="docktitle">防线部署</strong><span class="dock-hint" id="dockhint">选一座塔，再点地图上的阵位</span><button id="dockclose" data-icon="x" aria-label="取消选择" title="取消选择 (Esc)" hidden></button></div><div id="cards"></div><div class="inset-panel" id="upgradebox" hidden><div id="readout"><span id="towerStat"></span><small id="nextStat"></small></div><button class="act" id="upgrade"></button><button class="act" id="sell"></button></div></section>
+ <section id="station" aria-label="指挥操作"><div id="orders"><button id="pulse" title="潮汐信号 (Q)"><i data-icon="pulse"></i>潮汐信号</button><button id="command" title="切换自动或手动指挥 (C)"><i data-icon="helm"></i><span id="modeVal">自动指挥</span></button></div><div id="tools"><button class="tool" id="pause" aria-label="暂停 (P)"><i data-icon="pause"></i></button><button class="tool" id="speed" title="切换速度 (V)"><span id="speedVal">1×</span></button><button class="tool" id="mute" aria-label="声音开关 (M)"><i data-icon="sound"></i></button><button class="tool" id="zoomOut" data-icon="minus" aria-label="拉远视角"></button><button class="tool" id="zoomIn" data-icon="plus" aria-label="拉近视角"></button><button class="tool" id="follow" data-icon="target" aria-label="跟随镜头 (F)"></button><button class="tool" id="full" data-icon="full" aria-label="切换全屏"></button><button class="tool" id="manualBtn"><i data-icon="book"></i><span>手册</span></button></div></section>
+</main>
+<dialog id="firstBrief" aria-labelledby="briefTitle" aria-describedby="briefGoal">
+ <h2 id="briefTitle">守住这座灯塔</h2>
+ <p id="briefGoal">敌群会沿岸道进攻。守过五波、击退首领，就能前往下一座岛。</p>
+ <dl>
+  <div class="brief-row"><dt><i data-icon="helm" aria-hidden="true"></i>先看自动布防</dt><dd>开局由灯塔自动建塔迎敌。想亲自指挥时，随时可以接管。</dd></div>
+  <div class="brief-row"><dt><i data-icon="target" aria-hidden="true"></i>把塔建在路边</dt><dd>在下方选塔，再点岸道旁的空阵位。点已建的塔可花金币升级。</dd></div>
+  <div class="brief-row"><dt><i data-icon="pulse" aria-hidden="true"></i>用信号拦住敌群</dt><dd>每波可发一次「潮汐信号」，让最靠近灯塔的敌群减速。</dd></div>
+ </dl>
+ <button type="button" id="startWatch" autofocus>开始守望</button>
+</dialog>
+<dialog id="battlebook" aria-labelledby="booktitle"><header><div><h2 id="booktitle">守望手册</h2><small>COASTAL FIELD GUIDE</small></div><button class="book-close" id="closebook" data-icon="x" aria-label="合上手册"></button></header>
+<h3>守住灯火</h3><p>敌群沿岸道走向灯塔。点击地图阵位建塔，点已有的塔可以升级或回收。每五波出现一名首领，击退首领便驶往下一片海岸。</p><p>自动指挥会替你布防。选塔后进入手动指挥，随时可以交还。两波之间提前迎敌可赚取额外金币。</p>
+<h3>选择防线</h3><dl id="towerguide"></dl>
+<h3>潮汐信号</h3><p>每波可用一次。有敌人时，按 Q 或点击「潮汐信号」，让最靠近灯塔的一群敌人减速。等敌人聚集再发出信号。</p>
+<h3>指挥操作</h3><dl><dt>鼠标 / 触屏</dt><dd>点击部署，拖动平移。滚轮或双指缩放，双击切换近景。</dd><dt>键盘</dt><dd>1–4 选塔，[ / ] 选阵位，U 升级，X 两次回收，空格提前迎敌。P 暂停，V 倍速，C 切换指挥，F 跟随，M 静音。</dd><dt>手柄</dt><dd>方向键选阵位，A 确认，B 返回，X 升级，Y 提前迎敌。</dd></dl><div class="book-view" aria-label="视图设置"><button id="bookFar">拉远</button><button id="bookNear">拉近</button><button id="bookFull">切换全屏</button></div><p id="bestRun"></p>
+<footer>战斗系统改编自 Kevin Ngo 的 <a href="https://github.com/kevintngo/cinderwatch" target="_blank" rel="noopener">Cinderwatch</a>。<a href="tidelight-licenses.txt" target="_blank" rel="noopener">开源许可与署名</a></footer></dialog>
+<script defer src="assets/tidelight/three-r170.js?v=4289682f7949"></script>
+<script defer src="assets/tidelight/watch.js?v=5f432eac9b8d"></script>
+</body></html>

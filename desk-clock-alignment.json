@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "scene": "Films-and-Footprints-v5",
+  "aspect": 1.7777777777777777,
+  "order": "top-left, top-right, bottom-right, bottom-left",
+  "coordinates": "normalized x, y from top, inverse camera depth",
+  "screen": {
+    "width": 864,
+    "height": 200,
+    "corners": [
+      [
+        0.20280747,
+        0.50228515,
+        0.23594639
+      ],
+      [
+        0.2862854,
+        0.49383426,
+        0.21452001
+      ],
+      [
+        0.28747502,
+        0.52527285,
+        0.20562948
+      ],
+      [
+        0.20448427,
+        0.53410357,
+        0.22705586
+      ]
+    ]
+  },
+  "time": "Device local timezone, 24 hour HH:MM:SS; never baked into the plate"
+}

@@ -1,0 +1,74 @@
+/* The tabs open either the long-form director's statement or the original wire-bound sheets. */
+.jn-root [hidden]{display:none!important}
+.gx.jn-root{width:100%;margin-block:0 auto}
+.jn-modes{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,54px);background:#f7f2e6;border-bottom:1px solid #4a40252b;padding:7px 0 0;border-radius:5px 5px 0 0}
+.jn-modes .jn-mode{display:flex;align-items:center;gap:.52em;font-size:1rem;padding:12px 4px 13px;color:#645e52;border-bottom:3px solid transparent}
+.jn-mode[aria-pressed=true]{color:#913a24;border-color:#a54732;font-weight:600}
+.jn-long{--ink:#282922;--rust:#923d24;--line:#cbbfa9;background:var(--cream);color:var(--ink);user-select:text;border-radius:0 0 5px 5px;box-shadow:0 2px #c3b7a3,0 4px #f6efdf,0 9px #503d2d,0 25px 55px #06080785}
+.jn-root[data-pack="blue"] .jn-long{--rust:#345477}
+.ja-layout{display:grid;grid-template-columns:clamp(170px,17.5vw,230px) minmax(0,1fr);align-items:start;gap:clamp(34px,5vw,88px);padding:clamp(32px,4vw,64px) clamp(28px,5vw,88px) 60px}
+.ja-aside{display:flex;flex-direction:column;position:sticky;top:18px;max-height:calc(100dvh - 132px);padding-right:1.6rem;border-right:1px solid var(--line);background:var(--cream);z-index:3}
+.ja-aside strong{font:600 clamp(1rem,1.37vw,1.3rem)/1.6 var(--serif);letter-spacing:.06em}
+.ja-toc{display:grid;overflow:auto;scrollbar-width:thin;scrollbar-color:#bca887 transparent;padding-bottom:.3rem}
+.ja-aside .ja-link{padding:clamp(6px,1vh,12px) 0 clamp(6px,1vh,12px) 12px;font:400 .97rem/1.44 "Microsoft YaHei",sans-serif;text-align:left;color:#555248;border-left:2px solid transparent;white-space:nowrap}
+.ja-aside .ja-link[aria-current]{color:var(--rust);border-color:currentColor;font-weight:600;background:#aa8e6617}
+.ja-aside .ja-pdf{display:flex;align-items:center;gap:.45em;width:fit-content;font-size:.91rem;font-weight:600;line-height:1.35;text-decoration:none;color:var(--rust);margin:.45rem 0 1.35rem;padding:6px 0;border-bottom:1px solid currentColor}
+.ja-aside .ja-pdf svg{width:18px;flex:none}
+.ja-aside .ja-pdf:hover{text-decoration:underline}
+.ja-article{width:100%;min-width:0;max-width:51rem;margin:0 auto;font:400 1.0625rem/1.98 'PingFang SC','Microsoft YaHei',sans-serif;overflow-wrap:anywhere}
+.ja-head{margin:0 0 2rem}
+.ja-head .ja-byline{font:500 .92rem/1.6 Consolas,'Microsoft YaHei',sans-serif;letter-spacing:.06em;color:var(--rust)}
+.ja-head h3{font:600 clamp(2.2rem,4vw,3.9rem)/1.23 var(--serif);letter-spacing:.02em;margin:.65rem 0 .78rem -.44em;text-wrap:balance}
+.ja-head .ja-lead{font:500 clamp(1.1rem,1.55vw,1.4rem)/1.82 var(--serif);color:#544e41;text-wrap:pretty}
+.ja-hero{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin-top:1.5rem;background:#252b35}
+.jn-root[data-pack="moon"] .ja-hero{aspect-ratio:2.23}
+.ja-chapter{margin:2.6rem 0 0;outline:none}
+.ja-chapter h4{border-top:1px solid var(--line);padding-top:1.35rem;font:600 clamp(1.3rem,2.2vw,1.8rem)/1.48 var(--serif);color:var(--rust);margin-bottom:.92rem}
+.ja-chapter h5{font:600 1.1rem/1.55 'Microsoft YaHei',sans-serif;margin:1.3rem 0 .5rem}
+.ja-chapter p{margin:0 0 .94em;text-wrap:pretty}
+.ja-table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed;font-size:1rem;line-height:1.72}
+.ja-table thead{background:#aa8e661d}
+.ja-table th,.ja-table td{vertical-align:top;padding:.75rem .7rem;border-bottom:1px solid #d3c9b7}
+.ja-table th:first-child{width:20%}
+.ja-table th:nth-child(2){width:37%}
+.ja-table tbody th{font-weight:600;color:#55503f}
+.ja-strip{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem;margin-top:1.4rem;margin-bottom:1.35rem}
+.ja-strip figure{min-width:0}
+.ja-strip .ja-print{display:block;width:100%;cursor:zoom-in;background:#222522;overflow:hidden}
+.ja-print img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;transition:opacity .25s}
+.ja-print:hover img{opacity:.87}
+.ja-strip figcaption{font:400 .925rem/1.58 'Microsoft YaHei',sans-serif;color:#625b4c;margin-top:.6rem}
+.ja-excerpt{margin-top:1.5rem;padding-bottom:1.2rem;border-bottom:1px dashed var(--line)}
+.ja-excerpt time{margin-right:.9rem;font:500 .98em/1.55 Consolas,monospace;color:var(--rust)}
+.ja-article summary{cursor:pointer;color:var(--rust);font-size:1rem;padding:.45rem 0}
+.ja-article blockquote{margin:.55rem 0;padding:.95rem 1.3rem;background:#aa8e6614;font-size:1rem;line-height:1.86;border-left:2px solid var(--rust);white-space:pre-wrap}
+.ja-article .ja-sheet,.ja-article .ja-top{color:var(--rust);font-size:1rem;padding:.65rem 0 .35rem;border-bottom:1px solid currentColor;text-align:left;font-weight:600}
+.ja-article .ja-warning{font-size:1rem;color:#6b502d;margin-bottom:.15rem}
+@media(max-width:900px){
+ #detail .detail-body[data-view="notes"]{padding:6px 2.4vw max(20px,env(safe-area-inset-bottom))}
+ .gx.jn-root{max-width:730px}
+ .ja-layout{display:block;padding:0}
+ .ja-aside{display:grid;grid-template-columns:1fr auto;align-items:center;top:-7px;border:0;padding:.45rem 0 0;background:#f6efdf;border-bottom:1px solid var(--line)}
+ .ja-aside strong{padding-left:5vw;font-size:1.02rem;letter-spacing:.01em}
+ .ja-aside .ja-pdf{margin:0 5vw 0 0;border:none;font-size:.89rem}
+ .ja-toc{grid-column:1/-1;display:flex;overflow:auto;scrollbar-width:none;gap:1.15rem;padding:0 5vw}
+ .ja-aside .ja-link{font-size:.9rem;padding:.55rem 0 .5rem;border:0;border-bottom:2px solid transparent}
+ .ja-aside .ja-link[aria-current]{background:none}
+ .ja-article{padding:1.4rem 5vw 2.8rem;font-size:1rem;line-height:1.93}
+ .ja-head h3{font-size:clamp(1.7rem,7vw,2.45rem)}
+ .ja-head .ja-lead{font-size:1.09rem}
+ .ja-head .ja-byline{letter-spacing:0;font-size:.86rem}
+ .ja-chapter{margin-top:1.95rem}
+ .jn-modes .jn-mode{font-size:.94rem;padding:8px 2px 10px}
+}
+@media(max-width:600px){
+ .ja-table,.ja-table tbody,.ja-table tbody tr,.ja-table tbody th:first-child,.ja-table tbody td{display:block;width:100%;border:none;padding:0}
+ .ja-table thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .ja-table tbody tr{padding:.9rem 0;border-bottom:1px solid var(--line)}
+ .ja-table tbody td{margin-top:.45rem}
+ .ja-table td:before{content:attr(data-column);color:var(--rust);font-size:.88rem;margin-right:.68em}
+ .ja-strip{grid-template-columns:1fr}
+ .ja-chapter h4{font-size:1.31rem}
+ .ja-excerpt time{display:block}
+}
+@media(max-width:360px){.ja-aside strong{font-size:.86rem}.ja-aside .ja-pdf{font-size:.82rem}}

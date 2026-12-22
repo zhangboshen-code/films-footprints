@@ -1,0 +1,44 @@
+/* The printed faces also form a simple folded sleeve on devices without WebGL. */
+.fp-preview-solid {
+  position:absolute;inset:0;display:block;transform-style:preserve-3d;
+  pointer-events:none;--fp-half-depth:calc(var(--fa-card-width,250px) * .048);
+}
+.fp-preview-solid .fs-sleeve,.fp-reverse {
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;pointer-events:none;
+}
+.fp-preview-solid .fs-sleeve {transform:translateZ(var(--fp-half-depth))}
+.fp-reverse {transform:rotateY(180deg) translateZ(var(--fp-half-depth))}
+.fp-side {
+  position:absolute;top:.6%;height:98.8%;width:calc(2 * var(--fp-half-depth));display:block;
+  background:linear-gradient(90deg,#c2bcb0 0%,#55514d 12%,#383a3a 35%,#77756f 64%,#d1cabe 95%);
+  clip-path:polygon(44% 0,57% 0,75% 10%,100% 24%,100% 78%,68% 94%,55% 100%,43% 100%,32% 94%,0 78%,0 24%,27% 10%);
+}
+.fp-side-left {left:calc(4.7% - var(--fp-half-depth));transform:rotateY(-90deg)}
+.fp-side-right {right:calc(4.7% - var(--fp-half-depth));transform:rotateY(90deg)}
+.fp-model {position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.fp-model-ready .fp-preview-solid {visibility:hidden}
+.fa-card:not(.fp-model-ready) .fp-model {visibility:hidden}
+.fa-tearing .fa-current .fp-preview-solid {visibility:visible;transform:none!important}
+.fa-tearing .fa-current .fs-sleeve {transform:none}
+.fa-tearing .fa-current :is(.fp-model,.fp-side,.fp-reverse) {visibility:hidden}
+.fa-current[data-seam="false"] .fa-tear-zone,.fa-turning .fa-tear-zone {pointer-events:none}
+.fa-current[data-seam="false"] .fa-tear-tip,.fa-turning .fa-tear-tip {opacity:0}
+.fa-card::before {transform:scaleX(var(--fp-shadow-width,1))}
+.gx .fa-current {cursor:grab}
+.fa-turning,.fa-turning .fa-current {cursor:grabbing}
+.fa-actions {display:flex;align-items:center;gap:10px}
+@media(max-width:700px) {
+  .fa-hint {display:block;position:absolute;right:clamp(18px,4vw,72px);top:15px;margin:0}
+  .fa-actions {gap:7px}
+  .gx .fa-open {padding-inline:12px}
+}
+@media(max-width:374px) {
+  .fa-info {gap:8px;padding-inline:12px}
+  .gx .fa-arrow {width:38px}
+  .fa-nav {gap:4px}
+  .gx .fa-open {padding-inline:9px}
+}
+@media(max-height:480px) and (min-width:540px) {
+  .fa-hint {display:none}.fa-actions {gap:6px}
+}
