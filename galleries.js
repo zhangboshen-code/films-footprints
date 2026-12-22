@@ -52,6 +52,16 @@
 
   function mountContact(root, contact, signal) {
     root.classList.add("gx-contact");
+    if (contact.resumeImage && contact.links?.[0]?.url) {
+      root.classList.add("gx-resume-view");
+      const frame = safeLink("", contact.links[0].url, "gx-resume-sheet");
+      frame.setAttribute("aria-label", "\u6253\u5f00\u539f\u7248\u4e2d\u6587\u7b80\u5386 PDF");
+      const image = picture(contact.resumeImage, "\u5f20\u535a\u6df1\u4e2d\u6587\u7b80\u5386");
+      image.draggable = false;
+      frame.append(image);
+      root.append(frame);
+      return;
+    }
     const card = node("div","gx-postcard");
     const side = node("div","gx-postcard-side");
     const actions = node("div","gx-postcard-actions");
